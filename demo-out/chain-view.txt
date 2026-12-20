@@ -1,0 +1,8 @@
+tx 0570ec26c8c3e9cd… in block 116, as seen by a node with no keys:
+  transparent inputs/outputs : 0 / 0
+  Sapling spends/outputs     : 0 / 0
+  Orchard actions            : 2 (each: nullifier, commitment, encrypted note)
+  value leaving the pool     : 10000 zat (= the network fee only)
+  action 0 nullifier         : f0b8d6648a2afb033133a1de…
+  action 0 encrypted note    : 5b1b5d52276706919bcd6ddc… (580 bytes)
+  sender, receiver, amount, memo, order number: not visible

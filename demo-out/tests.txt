@@ -1,0 +1,41 @@
+test_reconcile (tests.test_kassa.BooksTest.test_reconcile) ... ok
+test_report (tests.test_kassa.BooksTest.test_report) ... ok
+test_cannot_refund_unpaid (tests.test_kassa.EngineTest.test_cannot_refund_unpaid) ... ok
+test_exact_payment (tests.test_kassa.EngineTest.test_exact_payment) ... ok
+test_late_payment_refunded_in_full_minus_fee (tests.test_kassa.EngineTest.test_late_payment_refunded_in_full_minus_fee) ... ok
+test_mark_sent_and_state_round_trip (tests.test_kassa.EngineTest.test_mark_sent_and_state_round_trip) ... ok
+test_memo_parser (tests.test_kassa.EngineTest.test_memo_parser) ... ok
+test_overpayment_refunds_excess (tests.test_kassa.EngineTest.test_overpayment_refunds_excess) ... ok
+test_partial_then_expiry_refunds_minus_fee (tests.test_kassa.EngineTest.test_partial_then_expiry_refunds_minus_fee) ... ok
+test_partial_then_top_up (tests.test_kassa.EngineTest.test_partial_then_top_up) ... ok
+test_payment_mined_at_deadline_counts (tests.test_kassa.EngineTest.test_payment_mined_at_deadline_counts) ... ok
+test_refund_address_cannot_be_replaced (tests.test_kassa.EngineTest.test_refund_address_cannot_be_replaced) ... ok
+test_refund_held_until_memo_with_address (tests.test_kassa.EngineTest.test_refund_held_until_memo_with_address) ... ok
+test_replayed_note_counted_once (tests.test_kassa.EngineTest.test_replayed_note_counted_once) ... ok
+test_second_payment_after_paid_is_refunded (tests.test_kassa.EngineTest.test_second_payment_after_paid_is_refunded) ... ok
+test_staff_refund_full_and_item (tests.test_kassa.EngineTest.test_staff_refund_full_and_item) ... ok
+test_tiny_overpayment_is_kept (tests.test_kassa.EngineTest.test_tiny_overpayment_is_kept) ... ok
+test_unknown_invoice_ignored (tests.test_kassa.EngineTest.test_unknown_invoice_ignored) ... ok
+test_price_rounds_up_to_1000_zat (tests.test_kassa.MenuTest.test_price_rounds_up_to_1000_zat) ... ok
+test_unknown_item_rejected (tests.test_kassa.MenuTest.test_unknown_item_rejected) ... ok
+test_kazakh_and_english (tests.test_kassa.OfflineParserTest.test_kazakh_and_english) ... ok
+test_label (tests.test_kassa.OfflineParserTest.test_label) ... ok
+test_russian (tests.test_kassa.OfflineParserTest.test_russian) ... ok
+test_order_flow_and_menu_validation (tests.test_kassa.OverpayClientTest.test_order_flow_and_menu_validation) ... ok
+test_zip321_round_trip (tests.test_kassa.UriTest.test_zip321_round_trip) ... ok
+test_collect_and_redeem (tests.test_stamps.LoyaltyFlowTest.test_collect_and_redeem) ... ok
+test_forged_or_short_redemption_rejected (tests.test_stamps.LoyaltyFlowTest.test_forged_or_short_redemption_rejected) ... ok
+test_no_stamp_for_late_payment_or_without_request (tests.test_stamps.LoyaltyFlowTest.test_no_stamp_for_late_payment_or_without_request) ... ok
+test_partial_reward_lowers_price (tests.test_stamps.LoyaltyFlowTest.test_partial_reward_lowers_price) ... ok
+test_stamps_cannot_be_reused (tests.test_stamps.LoyaltyFlowTest.test_stamps_cannot_be_reused) ... ok
+test_state_round_trip_keeps_spent_tokens (tests.test_stamps.LoyaltyFlowTest.test_state_round_trip_keeps_spent_tokens) ... ok
+test_aggregate (tests.test_stamps.StampCryptoTest.test_aggregate) ... ok
+test_blind_signature_verifies (tests.test_stamps.StampCryptoTest.test_blind_signature_verifies) ... ok
+test_cafe_sees_only_blinded_value (tests.test_stamps.StampCryptoTest.test_cafe_sees_only_blinded_value) ... ok
+test_key_file_round_trip (tests.test_stamps.StampCryptoTest.test_key_file_round_trip) ... ok
+test_memos_fit_in_512_bytes (tests.test_stamps.StampCryptoTest.test_memos_fit_in_512_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 3.842s
+
+OK

@@ -1,0 +1,22 @@
+Café books from viewing key only (blocks 112..148)
+
+Sales by invoice (diversified address = invoice number):
+  #1001  0.01280000 ZEC in 1 payment(s)
+  #1002  0.01400000 ZEC in 2 payment(s)
+  #1003  0.01140000 ZEC in 1 payment(s)
+  #1004  0.00480000 ZEC in 1 payment(s)
+  #1005  0.00740000 ZEC in 2 payment(s)
+  #1006  0.00000000 ZEC in 1 payment(s)
+Other income (main address, e.g. float): 0.10000000 ZEC
+Refunds sent (recovered with the outgoing viewing key):
+  #1003  0.00490000 ZEC  (KASSA1 REFUNDED #1003 overpayment)
+  #1004  0.00470000 ZEC  (KASSA1 REFUNDED #1004 paid after the quote expired)
+  #1001  0.00320000 ZEC  (KASSA1 REFUNDED #1001 staff: stale croissant)
+  #1005  0.00290000 ZEC  (KASSA1 REFUNDED #1005 overpayment)
+Loyalty stamps sent (0-value encrypted memos): #1001, #1003
+Total sales received : 0.05040000 ZEC
+Total refunds        : 0.01570000 ZEC
+Network fees paid    : 0.00060000 ZEC
+Balance (unspent)    : 0.13410000 ZEC
+
+Reconciliation with the till: OK, every order and refund matches the chain

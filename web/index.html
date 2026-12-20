@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kassa · cashier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0f1115; --panel:#181b22; --line:#2a2f3a; --text:#e9ecf1; --muted:#9aa3b2; --gold:#f4b728; --ok:#4cc38a; --warn:#f2a541; --bad:#ef6461; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; justify-content:space-between; align-items:center; padding:14px 22px; border-bottom:1px solid var(--line); }
+  header b { color:var(--gold); }
+  .grid { display:grid; grid-template-columns: 1fr 1.1fr 1.2fr; gap:16px; padding:16px 22px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  h2 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; }
+  textarea { width:100%; height:70px; background:#0c0e12; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px; font:inherit; }
+  button { background:var(--gold); color:#111; border:0; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; margin-top:8px; }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; }
+  td, th { padding:5px 4px; border-bottom:1px solid var(--line); text-align:left; font-size:14px; }
+  th { color:var(--muted); font-weight:500; }
+  .pill { padding:2px 8px; border-radius:99px; font-size:12px; font-weight:600; }
+  .paid { background:#173d2c; color:var(--ok); } .open { background:#3a3220; color:var(--gold); }
+  .partial { background:#3d2e17; color:var(--warn); } .expired { background:#3b1d1d; color:var(--bad); }
+  .refunded { background:#25253b; color:#a9a7ff; }
+  .muted { color:var(--muted); font-size:13px; }
+  #qr img { width:220px; height:220px; background:#fff; padding:8px; border-radius:8px; }
+  .big { font-size:28px; font-weight:700; } .tag { font-size:12px; color:var(--muted); }
+  .ev { font-family: ui-monospace, Menlo, monospace; font-size:12px; color:var(--muted); white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<header><div><b>Kassa</b> · <span id="cafe">café</span> — private Zcash checkout</div>
+<div class="muted">block <span id="h">-</span> · rate <span id="rate">-</span> KZT/ZEC · till <span id="bal">-</span> ZEC · AI: <span id="ai">-</span></div></header>
+<div class="grid">
+  <div class="card">
+    <h2>New order</h2>
+    <textarea id="text" placeholder="два латте и круассан / екі шай / one americano"></textarea>
+    <button onclick="parse()">Read order</button>
+    <div id="parsed" class="muted"></div>
+    <table id="cart"></table>
+    <button id="mk" style="display:none" onclick="invoice()">Create invoice</button>
+    <h2 style="margin-top:18px">Menu (KZT)</h2>
+    <table id="menu"></table>
+  </div>
+  <div class="card">
+    <h2>Customer pays</h2>
+    <div id="pay" class="muted">No invoice yet.</div>
+  </div>
+  <div class="card">
+    <h2>Orders</h2>
+    <table id="orders"></table>
+    <h2 style="margin-top:18px">Today</h2>
+    <div id="sum" class="muted"></div>
+    <button class="ghost" onclick="summary()">Owner summary</button>
+    <div id="owner" class="muted"></div>
+    <h2 style="margin-top:18px">Till log</h2>
+    <div id="ev" class="ev"></div>
+  </div>
+</div>
+<script>
+let cart = null, parsedBy = "", cost = 0, current = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function post(url, body) { const r = await fetch(url, {method:"POST", body: JSON.stringify(body)}); return r.json(); }
+async function parse() {
+  const r = await post("/api/parse", {text: $("text").value});
+  if (r.error) { $("parsed").textContent = r.error; return; }
+  cart = r.cart; parsedBy = r.parsed_by; cost = r.cost_cents;
+  $("parsed").textContent = "read by " + parsedBy + (cost ? ` · AI cost ${cost}¢` : "");
+  $("cart").innerHTML = cart.map(l => `<tr><td>${l.qty}×</td><td>${esc(l.name)}</td><td>${l.qty*l.price_kzt} ₸</td></tr>`).join("");
+  $("mk").style.display = "";
+}
+async function invoice() {
+  const r = await post("/api/invoice", {cart, text: $("text").value, parsed_by: parsedBy, cost_cents: cost});
+  if (r.error) { alert(r.error); return; }
+  current = r.no; cart = null; $("mk").style.display = "none"; $("cart").innerHTML = ""; $("text").value = ""; $("parsed").textContent = "";
+}
+async function refund(no) {
+  const what = prompt("Refund which item? (sku, or 'all' for the whole order)", "all"); if (!what) return;
+  const reason = prompt("Reason", "order not served"); if (!reason) return;
+  const r = await post("/api/refund", {no, sku: what === "all" ? null : what, reason});
+  if (r.error) alert(r.error);
+}
+async function summary() { const r = await post("/api/summary", {}); $("owner").textContent = r.text + " — " + r.by; }
+async function tick() {
+  const s = await (await fetch("/api/state")).json();
+  $("cafe").textContent = s.cafe; $("h").textContent = s.height; $("rate").textContent = s.rate_kzt_per_zec;
+  $("bal").textContent = s.balance_zec; $("ai").textContent = s.ai;
+  $("menu").innerHTML = s.menu.map(m => `<tr><td>${esc(m.name)}</td><td>${m.price_kzt} ₸</td></tr>`).join("");
+  $("orders").innerHTML = "<tr><th>#</th><th>items</th><th>₸</th><th>status</th><th></th></tr>" + s.invoices.slice(0, 12).map(i =>
+    `<tr><td>${i.no}</td><td>${esc(i.cart.map(l => l.qty + "× " + l.name).join(", "))}</td><td>${i.total_kzt}</td>
+     <td><span class="pill ${i.status}">${i.status}</span>${i.refunds.filter(r => r.reason !== "loyalty stamp").map(r => `<div class="tag">refund ${r.zec} ${r.status}</div>`).join("")}${i.stamp ? `<div class="tag">★ stamp ${i.stamp}</div>` : ""}${i.discount_kzt ? `<div class="tag">★ −${i.discount_kzt} ₸ loyalty</div>` : ""}</td>
+     <td>${i.status === "paid" ? `<button class="ghost" onclick="refund(${i.no})">refund</button>` : ""}</td></tr>`).join("");
+  const n = s.summary;
+  $("sum").innerHTML = `${n.orders_paid} paid orders · ${n.revenue_kzt} ₸ · ${n.refunds} refunds · ${n.stamps_issued} stamps issued, ${n.rewards_redeemed} redeemed · AI spend ${n.ai_cost_cents}¢`;
+  $("ev").textContent = s.events.slice(-10).map(e => `${e.height} ${e.kind.padEnd(8)} ${e.text}`).join("\n");
+  const inv = s.invoices.find(i => i.no === current) || s.invoices[0];
+  if (inv) {
+    const p = await (await fetch("/api/pay/" + inv.no)).json();
+    $("pay").innerHTML = `<div class="tag">Order #${inv.no} · ${inv.status === "open" || inv.status === "partial" ? inv.expires_in + " blocks left" : ""}</div>
+      <div class="big">${inv.due_zec} ZEC</div><div class="muted">${inv.total_kzt} ₸ · paid ${inv.paid_zec}</div>
+      <div id="qr" style="margin:10px 0">${inv.status === "open" || inv.status === "partial" ? `<img src="/api/qr/${inv.no}.svg">` : `<span class="pill ${inv.status}" style="font-size:20px">${inv.status.toUpperCase()}</span>`}</div>
+      <div class="tag">One-time shielded address for this order. Scan with any Zcash wallet.</div>`;
+  }
+}
+setInterval(tick, 1500); tick();
+</script>
+</body>
+</html>

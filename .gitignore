@@ -1,0 +1,10 @@
+__pycache__/
+ledger/target/
+scripts/video/node_modules/
+demo-out/frames/
+demo-out/players/
+*.ufvk
+kassa-state.json
+*.tmp
+.env
+*.key

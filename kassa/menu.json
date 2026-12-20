@@ -1,0 +1,14 @@
+{
+  "cafe": "Campus Café (demo)",
+  "currency": "KZT",
+  "items": [
+    {"sku": "americano", "name": "Americano", "price_kzt": 900,  "aliases": ["americano", "американо", "американа"]},
+    {"sku": "latte",     "name": "Latte",     "price_kzt": 1200, "aliases": ["latte", "латте", "лате"]},
+    {"sku": "cappuccino","name": "Cappuccino","price_kzt": 1100, "aliases": ["cappuccino", "капучино", "капуччино"]},
+    {"sku": "tea",       "name": "Black tea", "price_kzt": 500,  "aliases": ["tea", "чай", "шай"]},
+    {"sku": "croissant", "name": "Croissant", "price_kzt": 800,  "aliases": ["croissant", "круассан", "круасан"]},
+    {"sku": "samsa",     "name": "Samsa",     "price_kzt": 600,  "aliases": ["samsa", "самса", "самсы"]},
+    {"sku": "baursak",   "name": "Baursaks (5)", "price_kzt": 400, "aliases": ["baursak", "baursaks", "баурсак", "баурсаки", "бауырсак"]},
+    {"sku": "water",     "name": "Water 0.5 l", "price_kzt": 300, "aliases": ["water", "вода", "воды", "су"]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "intro": "This is Kassa, a private Zcash checkout for a campus café. Prices are in tenge, every order gets its own shielded address, and refunds, loyalty and the books all work without exposing customers.",
+  "1": "Alice types her order in Russian. The till reads it, prices it in tenge, converts it to ZEC and shows a QR code for a one-time Orchard address. She pays, the order turns paid, and in the same encrypted memo she asked for a loyalty stamp.",
+  "2": "Bob pays only part of his order. The till marks it partial and waits. He sends the rest before the quote expires, and the order is paid. Nobody types an order number: the address is the order.",
+  "3": "Alice overpays by 0.005 ZEC. The till keeps the price and sends her change back as a shielded refund with an encrypted memo.",
+  "4": "Bob pays after the eight-block quote expired. The price may have moved, so the till refunds him in full, minus the network fee. Waiting is fast-forwarded and marked on screen.",
+  "5": "Now a plain wallet with no memo overpays. The till can't know where to send the change, so the refund is held. Bob sends a zero-value memo with his address to the same one-time address, and the refund goes out.",
+  "6": "A staff refund: the croissant in order 1001 was stale, so the cashier refunds just that item.",
+  "7": "The twist: loyalty without tracking. The café signed Alice's stamps blind, inside encrypted memos. She redeems two stamps in one shielded memo and her latte is free. The café knows the stamps are real and unused, but not which visits they came from.",
+  "8": "End of day: the owner summary uses only totals.",
+  "9": "This is what a node with no keys sees of Alice's payment: two Orchard actions and a fee. No sender, receiver, amount, memo or order number.",
+  "10": "Finally, the accountant. With only the café's viewing key, on a separate node with no keys, our Rust scanner rebuilds every sale, refund and stamp, the fees and the balance, and checks them against the till. Everything matches. The viewing key can read, but never spend.",
+  "end": "Kassa: private payments, fair refunds, loyalty without tracking, and books without spending keys. Recorded on a local Zcash regtest network of real zcashd nodes."
+}

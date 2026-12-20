@@ -1,0 +1,348 @@
+{
+ "cafe": "Campus Caf\u00e9 (demo)",
+ "height": 140,
+ "rate_kzt_per_zec": "250000",
+ "balance_zec": "0.14040000",
+ "ai": "offline parser",
+ "menu": [
+  {
+   "sku": "americano",
+   "name": "Americano",
+   "price_kzt": 900
+  },
+  {
+   "sku": "latte",
+   "name": "Latte",
+   "price_kzt": 1200
+  },
+  {
+   "sku": "cappuccino",
+   "name": "Cappuccino",
+   "price_kzt": 1100
+  },
+  {
+   "sku": "tea",
+   "name": "Black tea",
+   "price_kzt": 500
+  },
+  {
+   "sku": "croissant",
+   "name": "Croissant",
+   "price_kzt": 800
+  },
+  {
+   "sku": "samsa",
+   "name": "Samsa",
+   "price_kzt": 600
+  },
+  {
+   "sku": "baursak",
+   "name": "Baursaks (5)",
+   "price_kzt": 400
+  },
+  {
+   "sku": "water",
+   "name": "Water 0.5 l",
+   "price_kzt": 300
+  }
+ ],
+ "invoices": [
+  {
+   "no": 1005,
+   "status": "paid",
+   "total_kzt": 1100,
+   "due_zec": "0.00440000",
+   "paid_zec": "0.00740000",
+   "expires_in": 5,
+   "cart": [
+    {
+     "sku": "cappuccino",
+     "name": "Cappuccino",
+     "qty": 1,
+     "price_kzt": 1100
+    }
+   ],
+   "parsed_by": "offline parser",
+   "order_text": "\u043a\u0430\u043f\u0443\u0447\u0438\u043d\u043e",
+   "has_refund_address": false,
+   "stamp": "",
+   "discount_kzt": 0,
+   "refunds": [
+    {
+     "zec": "0.00290000",
+     "reason": "overpayment",
+     "status": "held"
+    }
+   ]
+  },
+  {
+   "no": 1004,
+   "status": "expired",
+   "total_kzt": 1200,
+   "due_zec": "0.00480000",
+   "paid_zec": "0.00000000",
+   "expires_in": 0,
+   "cart": [
+    {
+     "sku": "latte",
+     "name": "Latte",
+     "qty": 1,
+     "price_kzt": 1200
+    }
+   ],
+   "parsed_by": "offline parser",
+   "order_text": "\u043b\u0430\u0442\u0442\u0435",
+   "has_refund_address": true,
+   "stamp": "",
+   "discount_kzt": 0,
+   "refunds": [
+    {
+     "zec": "0.00470000",
+     "reason": "paid after the quote expired",
+     "status": "sent"
+    }
+   ]
+  },
+  {
+   "no": 1003,
+   "status": "paid",
+   "total_kzt": 1600,
+   "due_zec": "0.00640000",
+   "paid_zec": "0.01140000",
+   "expires_in": 0,
+   "cart": [
+    {
+     "sku": "tea",
+     "name": "Black tea",
+     "qty": 2,
+     "price_kzt": 500
+    },
+    {
+     "sku": "samsa",
+     "name": "Samsa",
+     "qty": 1,
+     "price_kzt": 600
+    }
+   ],
+   "parsed_by": "offline parser",
+   "order_text": "\u0435\u043a\u0456 \u0448\u0430\u0439, \u0431\u0456\u0440 \u0441\u0430\u043c\u0441\u0430",
+   "has_refund_address": true,
+   "stamp": "sent",
+   "discount_kzt": 0,
+   "refunds": [
+    {
+     "zec": "0.00490000",
+     "reason": "overpayment",
+     "status": "sent"
+    },
+    {
+     "zec": "0.00000000",
+     "reason": "loyalty stamp",
+     "status": "sent"
+    }
+   ]
+  },
+  {
+   "no": 1002,
+   "status": "paid",
+   "total_kzt": 3500,
+   "due_zec": "0.01400000",
+   "paid_zec": "0.01400000",
+   "expires_in": 0,
+   "cart": [
+    {
+     "sku": "americano",
+     "name": "Americano",
+     "qty": 3,
+     "price_kzt": 900
+    },
+    {
+     "sku": "croissant",
+     "name": "Croissant",
+     "qty": 1,
+     "price_kzt": 800
+    }
+   ],
+   "parsed_by": "offline parser",
+   "order_text": "3 americano and a croissant",
+   "has_refund_address": true,
+   "stamp": "",
+   "discount_kzt": 0,
+   "refunds": []
+  },
+  {
+   "no": 1001,
+   "status": "paid",
+   "total_kzt": 3200,
+   "due_zec": "0.01280000",
+   "paid_zec": "0.01280000",
+   "expires_in": 0,
+   "cart": [
+    {
+     "sku": "latte",
+     "name": "Latte",
+     "qty": 2,
+     "price_kzt": 1200
+    },
+    {
+     "sku": "croissant",
+     "name": "Croissant",
+     "qty": 1,
+     "price_kzt": 800
+    }
+   ],
+   "parsed_by": "offline parser",
+   "order_text": "\u0434\u0432\u0430 \u043b\u0430\u0442\u0442\u0435 \u0438 \u043a\u0440\u0443\u0430\u0441\u0441\u0430\u043d",
+   "has_refund_address": true,
+   "stamp": "sent",
+   "discount_kzt": 0,
+   "refunds": [
+    {
+     "zec": "0.00000000",
+     "reason": "loyalty stamp",
+     "status": "sent"
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "orders_paid": 4,
+  "revenue_kzt": 9400,
+  "received_zat": 4560000,
+  "refunds": 2,
+  "refunded_zat": 960000,
+  "items": {
+   "Latte": 2,
+   "Croissant": 2,
+   "Americano": 3,
+   "Black tea": 2,
+   "Samsa": 1,
+   "Cappuccino": 1
+  },
+  "stamps_issued": 2,
+  "rewards_redeemed": 0,
+  "ai_cost_cents": 0.0
+ },
+ "events": [
+  {
+   "height": 113,
+   "kind": "invoice",
+   "text": "#1001: 3200 KZT = 1280000 zat, valid until block 121",
+   "invoice": 1001
+  },
+  {
+   "height": 116,
+   "kind": "paid",
+   "text": "#1001: paid 1280000 zat of 1280000",
+   "invoice": 1001
+  },
+  {
+   "height": 116,
+   "kind": "stamp",
+   "text": "#1001: loyalty stamp signed blind, sending to the customer",
+   "invoice": 1001
+  },
+  {
+   "height": 116,
+   "kind": "sent",
+   "text": "#1001: loyalty stamp sent (encrypted memo)",
+   "invoice": 1001
+  },
+  {
+   "height": 117,
+   "kind": "invoice",
+   "text": "#1002: 3500 KZT = 1400000 zat, valid until block 125",
+   "invoice": 1002
+  },
+  {
+   "height": 119,
+   "kind": "partial",
+   "text": "#1002: got 600000 of 1400000 zat, waiting for the rest",
+   "invoice": 1002
+  },
+  {
+   "height": 121,
+   "kind": "paid",
+   "text": "#1002: paid 1400000 zat of 1400000",
+   "invoice": 1002
+  },
+  {
+   "height": 122,
+   "kind": "invoice",
+   "text": "#1003: 1600 KZT = 640000 zat, valid until block 130",
+   "invoice": 1003
+  },
+  {
+   "height": 124,
+   "kind": "paid",
+   "text": "#1003: paid 1140000 zat of 640000",
+   "invoice": 1003
+  },
+  {
+   "height": 124,
+   "kind": "refund",
+   "text": "#1003: refund 490000 zat queued (overpayment)",
+   "invoice": 1003
+  },
+  {
+   "height": 124,
+   "kind": "stamp",
+   "text": "#1003: loyalty stamp signed blind, sending to the customer",
+   "invoice": 1003
+  },
+  {
+   "height": 124,
+   "kind": "sent",
+   "text": "#1003: refund 490000 zat sent",
+   "invoice": 1003
+  },
+  {
+   "height": 125,
+   "kind": "sent",
+   "text": "#1003: loyalty stamp sent (encrypted memo)",
+   "invoice": 1003
+  },
+  {
+   "height": 125,
+   "kind": "invoice",
+   "text": "#1004: 1200 KZT = 480000 zat, valid until block 133",
+   "invoice": 1004
+  },
+  {
+   "height": 134,
+   "kind": "expired",
+   "text": "#1004: quote expired",
+   "invoice": 1004
+  },
+  {
+   "height": 136,
+   "kind": "refund",
+   "text": "#1004: refund 470000 zat queued (paid after the quote expired)",
+   "invoice": 1004
+  },
+  {
+   "height": 136,
+   "kind": "sent",
+   "text": "#1004: refund 470000 zat sent",
+   "invoice": 1004
+  },
+  {
+   "height": 137,
+   "kind": "invoice",
+   "text": "#1005: 1100 KZT = 440000 zat, valid until block 145",
+   "invoice": 1005
+  },
+  {
+   "height": 140,
+   "kind": "paid",
+   "text": "#1005: paid 740000 zat of 440000",
+   "invoice": 1005
+  },
+  {
+   "height": 140,
+   "kind": "refund",
+   "text": "#1005: refund 290000 zat held (overpayment); waiting for the customer's refund address",
+   "invoice": 1005
+  }
+ ]
+}

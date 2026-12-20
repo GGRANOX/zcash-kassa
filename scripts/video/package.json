@@ -1,0 +1,10 @@
+{
+  "name": "kassa-video-tools",
+  "private": true,
+  "description": "Records the real cashier screen for the demo video. Not needed to run Kassa.",
+  "type": "module",
+  "dependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "puppeteer-core": "^26.3.0"
+  }
+}

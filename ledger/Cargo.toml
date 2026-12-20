@@ -1,0 +1,13 @@
+[package]
+name = "kassa-ledger"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+hex = "0.4.3"
+orchard = "0.17.0"
+serde_json = "1.0.157"
+zcash_keys = { version = "0.18.1", features = ["orchard"] }
+zcash_note_encryption = "0.5.1"
+zcash_primitives = "0.32.1"
+zcash_protocol = { version = "0.12.1", features = ["local-consensus"] }

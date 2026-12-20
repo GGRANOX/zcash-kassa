@@ -1,0 +1,2 @@
+# Optional: QR codes on the cashier screen. Everything else is the Python standard library.
+qrcode>=7
